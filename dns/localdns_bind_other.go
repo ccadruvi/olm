@@ -1,10 +1,12 @@
-//go:build !linux
+//go:build !(linux && !android) && !(darwin && !ios) && !windows
 
 package dns
 
 import (
 	"net"
-	"time"
+	"syscall"
 )
 
-func localDNSDialer(string, time.Duration) *net.Dialer { return nil }
+func bindToInterface(*net.Interface, bool) func(string, string, syscall.RawConn) error {
+	return nil
+}
